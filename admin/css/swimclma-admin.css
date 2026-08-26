@@ -1,0 +1,96 @@
+/* Swim Club Manager — Admin styles: shared base.
+ *
+ * Loaded on every plugin admin page; component stylesheets
+ * (swimclma-admin-members.css, swimclma-admin-dashboard.css, swimclma-admin-attendance.css)
+ * depend on this and are enqueued alongside it.
+ */
+
+/* ── Status badges ──────────────────────────────────────────────────────────── */
+
+.sc-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.sc-badge--active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.sc-badge--inactive {
+    background: #f5c6cb;
+    color: #721c24;
+}
+
+.sc-badge--pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.sc-badge--delivered {
+    background: #dce9f7;
+    color: #135e96;
+}
+
+.sc-badge--closed {
+    background: #f0f0f1;
+    color: #50575e;
+}
+
+.sc-badge--completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* ── Groups & Schedules form ────────────────────────────────────────────────── */
+
+.sc-day-label { transition: background .1s, border-color .1s; }
+.sc-day-label:has(input:checked),
+.sc-day-label--active { background: #dce9f7 !important; border-color: #135e96 !important; color: #135e96; font-weight: 600; }
+.sc-day-am-label { transition: background .1s, border-color .1s; }
+.sc-day-am-label:has(input:checked),
+.sc-day-am-label--active { background: #f3eeff !important; border-color: #7c3aed !important; color: #6d3fc0; font-weight: 600; }
+
+/* ── Club Equipment list ────────────────────────────────────────────────────── */
+
+.swimclma-equipment-table td { vertical-align: middle; }
+@media (max-width: 1499px) {
+    .swimclma-equipment-table .sc-col-size,
+    .swimclma-equipment-table .sc-col-condition,
+    .swimclma-equipment-table .sc-col-purchased,
+    .swimclma-equipment-table .sc-col-notes {
+        display: none;
+    }
+}
+
+/* ── Competitions calendar ──────────────────────────────────────────────────── */
+
+.swimclma-competitions-table { min-width: 1300px; }
+.swimclma-competitions-table td { vertical-align: middle; }
+.swimclma-competitions-table td.column-primary,
+.swimclma-competitions-table td:last-child {
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+/* Below 1500px, drop the secondary columns (Organizer, Season, Obligation,
+   Categories, Notes) so Date/Name/City/Type keep a readable, unsqueezed width. */
+@media (max-width: 1500px) {
+    .swimclma-competitions-table {
+        min-width: 0;
+    }
+    .swimclma-competitions-table th:nth-child(n+5),
+    .swimclma-competitions-table td:nth-child(n+5) {
+        display: none;
+    }
+}
+
+/* ── Orders list ─────────────────────────────────────────────────────────────── */
+
+.swimclma-orders-table td { vertical-align: middle; }
